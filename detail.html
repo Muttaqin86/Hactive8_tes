@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Menu</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .detail-container { max-width: 720px; margin: 40px auto; padding: 16px; }
+        .detail-title { font-size: 28px; margin-bottom: 12px; }
+        .detail-desc { color: #555; margin-bottom: 16px; }
+        .back-link { display: inline-block; margin-top: 16px; }
+        .detail-image { width: 100%; max-height: 380px; object-fit: cover; border-radius: 8px; margin: 8px 0 12px; }
+        .detail-price { font-weight: 600; margin: 8px 0 16px; }
+    </style>
+    <script>
+        function getQueryParam(name) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(name) || '';
+        }
+
+        const menuInfo = {
+            'Espresso': 'Kopi hitam pekat dengan aroma khas, disajikan dalam takaran kecil.',
+            'Cappuccino': 'Perpaduan espresso, susu, dan foam yang lembut.',
+            'Iced Coffee': 'Kopi dingin menyegarkan, cocok untuk siang hari.',
+            'Es Jeruk': 'Perasan jeruk segar dengan es batu, manis dan asam yang seimbang.',
+            'Teh Manis': 'Teh hitam dengan gula, bisa dinikmati panas atau dingin.',
+            'Croissant': 'Pastry renyah dan buttery, dipanggang setiap hari.',
+            'Donat': 'Donat lembut bertabur gula.',
+            'Rujak': 'Buah-buahan segar dengan bumbu kacang pedas manis.',
+            'Bakso': 'Bakso daging sapi dengan kuah gurih.',
+            'Mie Ayam': 'Mie dengan topping ayam dan sayuran segar.'
+        };
+
+        const menuImages = {
+            'Espresso': 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80',
+            'Cappuccino': 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80',
+            'Iced Coffee': 'https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=800&q=80',
+            'Es Jeruk': 'https://images.unsplash.com/photo-1542444459-db63cac4d8d5?auto=format&fit=crop&w=800&q=80',
+            'Teh Manis': 'https://images.unsplash.com/photo-1513639725746-c5d3e861f32a?auto=format&fit=crop&w=800&q=80',
+            'Croissant': 'https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=800&q=80',
+            'Donat': 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80',
+            'Rujak': 'https://images.unsplash.com/photo-1604908176997-3fd3be3d52bd?auto=format&fit=crop&w=800&q=80',
+            'Bakso': 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80',
+            'Mie Ayam': 'https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=800&q=80'
+        };
+
+        const menuPrices = {
+            'Espresso': 18000,
+            'Cappuccino': 25000,
+            'Iced Coffee': 22000,
+            'Es Jeruk': 12000,
+            'Teh Manis': 8000,
+            'Croissant': 15000,
+            'Donat': 10000,
+            'Rujak': 14000,
+            'Bakso': 20000,
+            'Mie Ayam': 18000
+        };
+
+        function formatRupiah(number) {
+            try {
+                return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(number);
+            } catch (e) {
+                return 'Rp ' + (number || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const menu = getQueryParam('menu');
+            document.getElementById('menu-name').textContent = menu || 'Menu';
+            document.getElementById('menu-desc').textContent = menuInfo[menu] || 'Detail menu belum tersedia.';
+            const imageEl = document.getElementById('menu-image');
+            const priceEl = document.getElementById('menu-price');
+            if (imageEl) {
+                const url = menuImages[menu];
+                if (url) {
+                    imageEl.src = url;
+                    imageEl.alt = menu;
+                }
+            }
+            if (priceEl) {
+                const price = menuPrices[menu];
+                priceEl.textContent = price ? `Harga: ${formatRupiah(price)}` : 'Harga: -';
+            }
+        });
+    </script>
+    
+</head>
+<body>
+    <header>
+        <h2>Detail Menu</h2>
+        <p>Informasi lengkap mengenai menu pilihan Anda.</p>
+    </header>
+
+    <main class="detail-container">
+        <h1 id="menu-name" class="detail-title">Menu</h1>
+        <img id="menu-image" class="detail-image" src="" alt="Menu">
+        <p id="menu-desc" class="detail-desc">Detail menu...</p>
+        <p id="menu-price" class="detail-price">Harga: -</p>
+        <a href="coffee.html#produk" class="back-link btn">Kembali ke Menu</a>
+    </main>
+
+    <footer>
+        &copy; 2025 Coffee Shop Cozy
+    </footer>
+</body>
+</html>
+
+
